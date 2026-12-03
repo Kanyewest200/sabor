@@ -71,20 +71,9 @@
                         </a>
                     </li>
 
-                    <li>
-                        <a href="#contato">
-                            <i class="material-icons left">support_agent</i>
-                            Contato
-                        </a>
-                    </li>
+                    
 
-                    <li>
-                        <a href="#carrinho" class="cart-link modal-trigger" data-target="cartModal">
-                            <i class="material-icons left">shopping_cart</i>
-                            Carrinho
-                            <span id="cartCount" class="badge-cart">0</span>
-                        </a>
-                    </li>
+                    
                 </ul>
             </div>
         </nav>
@@ -138,13 +127,7 @@
             </a>
         </li>
 
-        <li>
-            <a href="#!" class="sidenav-close modal-trigger" data-target="cartModal">
-                <i class="material-icons">shopping_cart</i>
-                Carrinho
-                <span id="cartCountMobile" class="new badge badge-mobile">0</span>
-            </a>
-        </li>
+       
     </ul>
 
     <!-- =====================================================
@@ -323,40 +306,7 @@
                         </p>
                     </div>
 
-                    <!-- Ordenação -->
-                    <div class="filter-area">
-                        <a class="btn-flat dropdown-trigger filter-button" href="#!" data-target="sortDropdown">
-                            <i class="material-icons left">tune</i>
-                            Ordenar
-                            <i class="material-icons right">arrow_drop_down</i>
-                        </a>
-
-                        <ul id="sortDropdown" class="dropdown-content">
-                            <li>
-                                <a href="#!" data-sort="default">
-                                    Destaques
-                                </a>
-                            </li>
-
-                            <li>
-                                <a href="#!" data-sort="az">
-                                    Nome: A-Z
-                                </a>
-                            </li>
-
-                            <li>
-                                <a href="#!" data-sort="price-asc">
-                                    Menor preço
-                                </a>
-                            </li>
-
-                            <li>
-                                <a href="#!" data-sort="price-desc">
-                                    Maior preço
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
+                    
                 </div>
 
                 <!-- Produtos preenchidos pelo JavaScript -->
@@ -596,41 +546,7 @@
         </div>
     </footer>
 
-    <!-- =====================================================
-         MODAL: CEP
-         ===================================================== -->
-    <div id="cepModal" class="modal">
-        <div class="modal-content">
-            <button type="button" class="modal-close close-modal" aria-label="Fechar modal">
-                <i class="material-icons">close</i>
-            </button>
-
-            <div class="modal-icon">
-                <i class="material-icons">location_on</i>
-            </div>
-
-            <h4>Informe seu CEP</h4>
-
-            <p>
-                Digite o CEP para verificarmos a disponibilidade de entrega para
-                a sua região.
-            </p>
-
-            <form id="cepForm">
-                <div class="input-field">
-                    <i class="material-icons prefix">place</i>
-
-                    <input id="cepInput" type="text" inputmode="numeric" maxlength="9" placeholder="00000-000" required>
-
-                    <label for="cepInput" class="active">
-                        CEP de entrega
-                    </label>
-                </div>
-
-                <button type="submit" class="btn btn-full waves-effect waves-light">
-                    Verificar disponibilidade
-                    <i class="material-icons right">arrow_forward</i>
-                </button>
+   
             </form>
         </div>
     </div>

@@ -1,16 +1,131 @@
 <!DOCTYPE html>
-<hhtml>
-    <body>
-        <form id="formCadstro">
-            <input id="nome_vendedor" name="nome_vendedor" type="text" required>
-            <input id="telefone_vendedor" name="telefone_vendedor" type="text" required>
-            <input id= "email_vendedor" name="email_vendedor" type="email" required>
-            <input id= "senha_vendedor" name="senha_vendedor" type="password" required>
-            <input id="localidade_vendedor" name="localidade_vendedor" type="text" required>
-            <input id= "imagem_vendedor" name= "imagem_vendedor" type="file" accept="image/*"required>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Vendedor</title>
 
-            <button id="btnCadastrar" type="submit">Cadastrar</button>
-        </form>
-        <script src="./cadastrar.js"></script>
-    </body>
-</hhtml>
+    <link rel="stylesheet" href="cadastro.css">
+
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Ícones -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="header-container">
+
+            <a href="index.html" class="logo">
+                <i class="material-icons">eco</i>
+                Sabor da Terra Tapajós
+            </a>
+
+            <span class="header-description">Área do vendedor</span>
+        </div>
+    </header>
+
+    <main class="cadastro-container">
+        <section class="cadastro-card">
+            <div class="cadastro-icon">
+                <i class="material-icons">storefront</i>
+            </div>
+
+            <span class="section-label">FAÇA PARTE DA NOSSA COMUNIDADE</span>
+            <h1>Cadastro de vendedor</h1>
+            
+            <p class="cadastro-description">
+                Cadastre-se e venha fazer parte da nossa feira.
+                Preencha seus dados para começar!
+            </p>
+
+            <form id="formCadastro" enctype="multipart/form-data">
+
+                <!-- Nome -->
+                <div class="form-group">
+                    <label for="nome_vendedor">Nome completo</label>
+                    <div class="input-wrapper">
+                        <i class="material-icons">person</i>
+                        <input id="nome_vendedor" name="nome_vendedor" type="text" placeholder="Digite seu nome completo" autocomplete="name" required>
+                    </div>
+                </div>
+
+                <!-- Telefone -->
+                <div class="form-group">
+                    <label for="telefone_vendedor">Telefone</label>
+                    <div class="input-wrapper">
+                        <i class="material-icons">phone</i>
+                        <input id="telefone_vendedor" name="telefone_vendedor" type="tel" placeholder="(00) 00000-0000" autocomplete="tel" required>
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div class="form-group">
+                    <label for="email_vendedor">E-mail</label>
+                    <div class="input-wrapper">
+                        <i class="material-icons">email</i>
+                        <input id="email_vendedor" name="email_vendedor" type="email" placeholder="Digite seu e-mail" autocomplete="email" required >
+                    </div>
+                </div>
+
+                <!-- Senha -->
+                <div class="form-group">
+                    <label for="senha_vendedor">Senha</label>
+                    <div class="input-wrapper">
+                        <i class="material-icons">lock</i>
+                        <input id="senha_vendedor" name="senha_vendedor" type="password" placeholder="Crie uma senha" autocomplete="new-password" required >
+                    </div>
+                </div>
+
+                <!-- Localidade -->
+                <div class="form-group">
+                    <label for="localidade_vendedor">Localidade</label>
+                    <div class="input-wrapper">
+                        <i class="material-icons">location_on</i>
+                        <input id="localidade_vendedor" name="localidade_vendedor" type="text" placeholder="Cidade, bairro ou endereço" autocomplete="address-level2" required >
+                    </div>
+                </div>
+
+                <!-- Imagem -->
+                <div class="form-group">
+                    <label for="imagem_vendedor">Foto do vendedor</label>
+                    <div class="file-wrapper">
+                        <i class="material-icons">add_a_photo</i>
+                        <input id="imagem_vendedor" name="imagem_vendedor" type="file" accept="image/*" required>
+                    </div>
+
+                    <small class="input-help">Selecione uma imagem para seu perfil.</small>
+                </div>
+
+                <!-- Botão cadastrar -->
+                <button id="btnCadastrar" type="submit">
+                    <i class="material-icons">person_add</i>
+                    Cadastrar vendedor
+                </button>
+            </form>
+
+            <div class="divider"><span>OU</span></div>
+
+            <!-- Botão entrar -->
+            <div class="login-area">
+                <p>Já possui uma conta?</p>
+                <a href="entrar.html" class="btn-entrar">
+                    <i class="material-icons">login</i>
+                    Já tenho cadastro? Entrar
+                </a>
+            </div>
+        </section>
+
+        <p class="footer-text">
+            Sabor da Terra Tapajós  • Conectando produtores e consumidores.
+        </p>
+    </main>
+
+    <script src="cadastrar.js"></script>
+</body>
+</html>

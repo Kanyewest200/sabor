@@ -4,7 +4,10 @@ formEntrar.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const dados = new FormData(formEntrar);
+    console.log(dados);
+
     const objeto = Object.fromEntries(dados);//!
+    console.log(objeto);
 
     try {
         const response = await fetch("http://localhost:3000/api/vendedor/entrar", {
@@ -14,6 +17,7 @@ formEntrar.addEventListener("submit", async (event) => {
         });
 
         const resultado = await response.json();
+        console.log(resultado);
 
         if (!response.ok) {
             throw new Error(resultado.mensagem);

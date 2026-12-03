@@ -6,13 +6,13 @@ const VendedorController = {
       const { email, senha } = req.body;
 
       if (!email || !senha) {
-        return res.status(400).json({ mensagem: "dadaos faltando " });
+        return res.status(400).json({ mensagem: "dados faltando " });
       }
 
       const vendedor = await db('vendedores').where({ email_vendedor: email }).first();
 
       if (!vendedor) {
-        return res.status(401).json({ mensagem: "dados onválidos " });
+        return res.status(401).json({ mensagem: "dados inválidos" });
       }
 
       if (senha != vendedor.senha_vendedor) {
@@ -39,7 +39,7 @@ const VendedorController = {
    */
   async cadastrar(req, res) {
     if (!req.file) {
-      return res.status(400).join({ error: "imagem não enviada" });
+      return res.status(400).json({ error: "imagem não enviada" });
     }
     try {
       const {
@@ -51,10 +51,10 @@ const VendedorController = {
 
       } = req.body;
 
-      const image_vendedor = req.file;
+      const image = req.file;
 
       const dados = {
-        image_vendedor: `/uploads/${imagem_vendedor.filename}`,
+        imagem_vendedor: `/uploads/${image.filename}`,
         nome_vendedor: nome_vendedor,
         telefone_vendedor: telefone_vendedor,
         email_vendedor: email_vendedor,

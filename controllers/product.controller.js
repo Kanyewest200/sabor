@@ -84,7 +84,7 @@ const ProductController = {
 
             if (req.file) {
                 const image = req.file;
-                dados.image = `/uploads/${image.filename}`;
+                dados.imagem_vendedor = `/uploads/${image.filename}`;
             }
 
             await db('products')
@@ -93,10 +93,7 @@ const ProductController = {
 
             res.status(201).json({ mensagem: "produto atualizado", id: req.params.id });
         } catch (error) {
-            res.status(500).json({
-                mensagem: "erro ao cadastrar produto",
-                erro: error.message
-            })
+            res.status(500).json({ mensagem: "erro ao cadastrar produto", erro: error.message })
         }
     },
     /**
