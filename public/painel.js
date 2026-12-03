@@ -289,9 +289,7 @@ function createRow(product) {
 
     if (Number(product.oldPrice) > Number(product.price)) {
         priceCell.append(
-            createTextElement(
-                "span", "old-price", formatMoney(product.oldPrice)
-            )
+            createTextElement( "span", "old-price", formatMoney(product.oldPrice))
         );
     }
 
@@ -342,8 +340,7 @@ function renderProducts() {
     const category = $("category-filter").value;
 
     const filtered = state.products.filter((product) => {
-        const matchesCategory = !category ||
-            String(product.category ?? "").trim() === category;
+        const matchesCategory = !category ||  String(product.category ?? "").trim() === category;
 
         const text = normalizeSearch([
             product.id,
@@ -374,8 +371,7 @@ function renderProducts() {
             : "Nenhum produto cadastrado. Clique em “Novo produto” para começar.";
     }
 
-    $("list-count").textContent =
-        `${filtered.length} de ${state.products.length} produto(s) exibido(s).`;
+    $("list-count").textContent = `${filtered.length} de ${state.products.length} produto(s) exibido(s).`;
 }
 
 async function loadProducts() {
@@ -522,8 +518,6 @@ form.addEventListener("submit", async (event) => {
 
         // CADASTRO
         if (!editing) {
-
-            // Imagem obrigatória.
             if (!file) {
                 throw new Error("Selecione a imagem do produto.");
             }
@@ -555,8 +549,6 @@ form.addEventListener("submit", async (event) => {
             path = `/produto/atualizar/${encodeURIComponent(state.editingId)}`;
 
             if (file) {
-
-                // Se escolheu uma nova imagem, valida e envia o arquivo.
                 if (!allowedTypes.includes(file.type)) {
                     throw new Error(
                         "Selecione uma imagem JPEG, PNG, WebP ou GIF."
@@ -577,8 +569,6 @@ form.addEventListener("submit", async (event) => {
                 };
 
             } else {
-
-                // Sem nova imagem: preserva a imagem existente.
                 payload.image = state.editingImage;
 
                 options = {
@@ -622,9 +612,7 @@ form.addEventListener("submit", async (event) => {
         );
 
     } finally {
-
         setSaving(false);
-
     }
 });
 
@@ -651,9 +639,7 @@ $("image-file").addEventListener("change", () => {
     ];
 
     if (!allowedTypes.includes(file.type)) {
-        setPreview(
-            resolveImageURL(state.editingImage)
-        );
+        setPreview(resolveImageURL(state.editingImage));
 
         showMessage(
             $("form-message"),
